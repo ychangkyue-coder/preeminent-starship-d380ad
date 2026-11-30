@@ -1,48 +1,159 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>만물상네트워크 | 산업자재·공구 1시간 특급배송</title>
-  <meta name="description" content="전국 최저가 산업자재·공구, 1시간 내 현장 배송. 도매상·공급처 입점도 가능합니다.">
-  <link rel="canonical" href="https://manmulsangnetwork.com/">
-  <!-- 네이버 소유확인 메타태그는 나중에 교체 -->
-  <!-- <meta name="naver-site-verification" content="여기에_네이버_키" /> -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>만물상 PRO | 대한민국 No.1 공구·산업자재 B2B 유통 플랫폼</title>
+  <meta name="description" content="전국 3,420개 오프라인 철물점·전동공구 대리점·전기배관 도매상 실시간 재고 연동. 건설 현장 1시간 퀵배송, 에스크로 안전결제, 관공서 e호조·나라장터 30일 후불 정산." />
+  <link rel="canonical" href="https://manmulsangnetwork.com" />
+
+  <!-- 네이버 서치어드바이저 / 구글 서치콘솔 소유확인 메타태그 (발급받은 토큰으로 교체) -->
+  <!-- <meta name="naver-site-verification" content="네이버_인증토큰_입력" /> -->
+  <!-- <meta name="google-site-verification" content="구글_인증토큰_입력" /> -->
+
+  <!-- Open Graph (카카오톡 / SNS 공유 메타태그) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="만물상 PRO" />
+  <meta property="og:title" content="만물상 PRO | 전국 3,420개 도매상 1시간 현장 퀵배송" />
+  <meta property="og:description" content="공구·산업자재 실시간 재고 매칭, 100% 에스크로 안전결제, 관공서 e호조 증빙서류 4종 원클릭 지원." />
+  <meta property="og:url" content="https://manmulsangnetwork.com" />
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0f172a',
+            amberSafe: '#d97706',
+            emeraldSafe: '#059669',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'Noto Sans KR', sans-serif; }
+    .material-symbols-outlined { vertical-align: middle; font-size: 20px; }
+    .bg-grid-pattern {
+      background-image: linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+  </style>
 </head>
-<body>
-  <!-- 상단 유틸리티 바 -->
-  <div style="background:#f8f9fa; padding:8px 0; font-size:14px;">
-    <div style="max-width:1200px; margin:0 auto; display:flex; justify-content:space-between; padding:0 20px;">
-      <div>(주)만물상네트워크 | 1588-4900</div>
-      <div>
-        <a href="partner.html">도매상 파트너 입점</a>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+  <!-- 상단 고정 네비게이션 -->
+  <header class="sticky top-0 z-40 bg-navy text-white border-b border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#" class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-lg bg-amberSafe flex items-center justify-center shadow">
+            <span class="material-symbols-outlined text-white">construction</span>
+          </div>
+          <div>
+            <div class="text-lg font-extrabold tracking-tight leading-none">만물상 <span class="text-amber-400">PRO</span></div>
+            <div class="text-[10px] text-slate-400 tracking-wider mt-0.5">MANMULSANG B2B INFRA</div>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+          <a href="#quick-order" class="hover:text-amber-400 transition">현장 즉시발주</a>
+          <a href="#catalog" class="hover:text-amber-400 transition">자재 통합검색</a>
+          <a href="#flow" class="hover:text-amber-400 transition">배송·에스크로</a>
+          <a href="#gov-b2b" class="hover:text-amber-400 transition">관공서·e호조</a>
+          <a href="partner.html" class="text-amber-400 hover:text-amber-300 font-semibold transition">도매상 입점센터</a>
+        </nav>
+
+        <div class="flex items-center gap-2.5">
+          <button onclick="openCart()" class="relative inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-white px-3 py-2 rounded-lg text-sm font-medium transition">
+            <span class="material-symbols-outlined text-amber-400">shopping_cart</span>
+            <span class="hidden sm:inline">발주함</span>
+            <span id="cart-badge" class="bg-amberSafe text-white text-xs font-bold px-1.5 py-0.5 rounded-full">0</span>
+          </button>
+          <a href="partner.html" class="hidden sm:inline-flex items-center gap-1 bg-amberSafe hover:bg-amber-700 text-white px-3.5 py-2 rounded-lg text-sm font-bold transition">
+            파트너 입점
+          </a>
+          <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+        </div>
       </div>
     </div>
-  </div>
 
-  <!-- 헤더 -->
-  <header style="max-width:1200px; margin:0 auto; padding:20px; display:flex; justify-content:space-between; align-items:center;">
-    <h1 style="margin:0; font-size:28px;">만물상 PRO</h1>
-    <nav>
-      <a href="partner.html" style="margin-left:20px; font-weight:600;">전국 도매상 입점</a>
-    </nav>
+    <!-- 모바일 메뉴 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-t border-slate-800 px-4 py-3 space-y-2 text-sm">
+      <a href="#quick-order" onclick="toggleMobileMenu()" class="block py-2 text-slate-200">현장 즉시발주 (Live Geo-Match)</a>
+      <a href="#catalog" onclick="toggleMobileMenu()" class="block py-2 text-slate-200">자재 통합검색</a>
+      <a href="#flow" onclick="toggleMobileMenu()" class="block py-2 text-slate-200">배송·에스크로 프로세스</a>
+      <a href="#gov-b2b" onclick="toggleMobileMenu()" class="block py-2 text-slate-200">관공서·e호조 공공조달</a>
+      <a href="partner.html" class="block py-2 text-amber-400 font-bold">공식 도매상 입점센터 →</a>
+    </div>
   </header>
 
-  <!-- 메인 콘텐츠 영역 -->
-  <main style="max-width:1200px; margin:40px auto; padding:0 20px;">
-    <h2>산업자재·공구를 가장 빠르게</h2>
-    <p>1시간 특급배송 + 최저가 견적</p>
-    
-    <!-- 여기에 기존에 있던 검색, 카테고리, 상품 영역 등을 넣으시면 됩니다 -->
-    <div style="margin:40px 0; padding:40px; background:#f8f9fa; border-radius:12px;">
-      <p style="text-align:center;">(기존 콘텐츠를 이 영역에 붙여넣어 주세요)</p>
-    </div>
-  </main>
+  <!-- 히어로 & 현장 즉시 매칭 발주기 (Live Geo-Match) -->
+  <section id="quick-order" class="bg-navy bg-grid-pattern text-white pt-10 pb-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- 좌측 핵심 메시지 -->
+        <div class="lg:col-span-6 space-y-6 pt-2">
+          <div class="inline-flex items-center gap-2 bg-slate-800/90 border border-slate-700 px-3.5 py-1.5 rounded-full text-xs font-semibold text-amber-400">
+            <span class="w-2 h-2 rounded-full bg-emeraldSafe animate-pulse"></span>
+            전국 3,420개 도매상 POS 실시간 재고 연동 중
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">
+            현장 결품 제로.<br />
+            <span class="text-amber-400">1시간 특급 퀵배송</span> B2B 인프라
+          </h1>
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+            건설 현장, 인테리어 시공팀, 관공서·제조공장에 필요한 공구와 산업자재를 반경 10km 이내 최우선 도매상에서 즉시 매칭하여 직송합니다.
+          </p>
 
-  <footer style="background:#222; color:#fff; padding:40px 20px; text-align:center; font-size:14px;">
-    <p>(주)만물상네트워크 | 대표이사 박숙경 | 사업자등록번호 120-88-99412</p>
-    <p>경기도 수원시 팔달구 권광로205 삼성화재 사옥 14층</p>
-    <p>통신판매업신고 제2024-경기화성-0812호 | 고객센터 1588-4900</p>
-  </footer>
-</body>
-</html>
+          <div class="grid grid-cols-3 gap-3 pt-2">
+            <div class="bg-slate-800/70 border border-slate-700/80 rounded-xl p-3.5">
+              <div class="text-xl sm:text-2xl font-extrabold text-amber-400">3,420+</div>
+              <div class="text-xs text-slate-300 mt-1">연동 오프라인 도매상</div>
+            </div>
+            <div class="bg-slate-800/70 border border-slate-700/80 rounded-xl p-3.5">
+              <div class="text-xl sm:text-2xl font-extrabold text-emerald-400">100%</div>
+              <div class="text-xs text-slate-300 mt-1">에스크로 결제 보호</div>
+            </div>
+            <div class="bg-slate-800/70 border border-slate-700/80 rounded-xl p-3.5">
+              <div class="text-xl sm:text-2xl font-extrabold text-white">60분</div>
+              <div class="text-xs text-slate-300 mt-1">현장 퀵배송 목표</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5 text-xs text-slate-300 pt-1">
+            <span class="inline-flex items-center gap-1 bg-slate-800 px-3 py-1.5 rounded-md border border-slate-700">
+              <span class="material-symbols-outlined text-emerald-400 !text-base">verified_user</span> PIN 4자리 수령 후 정산
+            </span>
+            <span class="inline-flex items-center gap-1 bg-slate-800 px-3 py-1.5 rounded-md border border-slate-700">
+              <span class="material-symbols-outlined text-amber-400 !text-base">local_shipping</span> 배민라이더스·다마스·대신화물
+            </span>
+            <span class="inline-flex items-center gap-1 bg-slate-800 px-3 py-1.5 rounded-md border border-slate-700">
+              <span class="material-symbols-outlined text-sky-400 !text-base">account_balance</span> e호조·나라장터 30일 후불
+            </span>
+          </div>
+        </div>
+
+        <!-- 우측 현장 즉시 매칭 발주기 위젯 -->
+        <div class="lg:col-span-6">
+          <div class="bg-white text-slate-900 rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="bg-slate-900 px-5 py-4 flex items-center justify-between border-b border-slate-800">
+              <div class="flex items-center gap-2 text-white font-bold">
+                <span class="material-symbols-outlined text-amber-400">my_location</span>
+                현장 즉시 매칭 발주기 (Live Geo-Match)
+              </div>
+              <span class="text-[11px] font-semibold bg-emeraldSafe/20 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded">반
