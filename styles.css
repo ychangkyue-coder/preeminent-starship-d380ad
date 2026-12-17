@@ -16,3 +16,27 @@
 /* Seongnam pilot workspace */
 .pilot-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}.pilot-block{margin-top:20px}.pilot-field{margin-top:12px;margin-bottom:12px}.pilot-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pilot-list{display:flex;flex-direction:column;gap:8px;margin:12px 0}.pilot-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:15px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow-wrap:anywhere}.pilot-row p{margin-top:4px}.pilot-row button{margin-top:7px}.pilot-row strong{color:var(--navy)}.pilot-row label{min-width:130px}.pilot-row .hint{max-width:230px}.pilot-layout [hidden]{display:none}.pilot-block input[type=file],.pilot-layout input[type=file]{max-width:100%}.pilot-block .primary{margin:8px 0}
 @media(max-width:760px){.pilot-layout{grid-template-columns:1fr}.pilot-row{grid-template-columns:1fr}.pilot-row label{min-width:0}}
+
+/* Local escrow and seller settlement demonstration */
+#escrow-create-form[hidden],#escrow-order[hidden],#escrow-empty[hidden]{display:none}
+.escrow-empty{border:1px dashed var(--line);border-radius:12px;padding:20px;display:grid;gap:9px;justify-items:start}
+.escrow-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+.escrow-head h3{font-size:21px;color:var(--navy);margin:4px 0}
+.escrow-status{font-size:13px;color:#0b6549;background:#e7f2ed;border:1px solid #a6d4c1;border-radius:7px;font-weight:800;padding:7px 10px;flex-shrink:0}
+.escrow-status[data-kind=exception]{background:#fff5e5;border-color:#eac687;color:#854000}
+.escrow-timeline{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));list-style:none;gap:6px;padding:0;margin:15px 0}
+.escrow-timeline li{padding:9px 6px;border:1px solid var(--line);border-radius:8px;font-size:12px;text-align:center;overflow-wrap:anywhere}
+.escrow-timeline li[data-step=done]{background:#e8f4ef;color:#0c654b;border-color:#b6d5c9}
+.escrow-timeline li[data-step=active]{background:var(--navy);color:white;border-color:var(--navy)}
+.escrow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.escrow-amount{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.escrow-amount span{display:block;color:var(--muted);font-size:12px}
+.escrow-amount strong{display:block;color:var(--navy);font-size:clamp(16px,2vw,22px);overflow-wrap:anywhere}
+.escrow-amount.final{border-color:#94c7b0;background:#e8f4ef}
+.escrow-amount.final strong{color:#116449}
+.escrow-events{margin:15px 0;border-top:1px solid var(--line);padding-top:12px}
+.escrow-events summary{cursor:pointer;font-weight:750;font-size:14px}
+.escrow-events li{font-size:12px;overflow-wrap:anywhere;margin:4px 0}
+#escrow-actions .primary{margin:0}
+@media(max-width:720px){.escrow-timeline{grid-template-columns:repeat(3,minmax(0,1fr))}.escrow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.escrow-head{flex-wrap:wrap}.escrow-status{flex-shrink:1}}
+@media(max-width:360px){.escrow-grid{grid-template-columns:1fr}}

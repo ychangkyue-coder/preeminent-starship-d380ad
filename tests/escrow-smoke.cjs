@@ -1,0 +1,22 @@
+"use strict";
+const a=require("node:assert/strict"),P=require("../pilot-core.js"),E=require("../escrow-core.js");
+const now=Date.parse("2026-12-17T00:00:00Z"),store={id:"1",name:"가명점",demo:true,stock:P.stock(P.example(now),now),settings:{owner:true,scope:true,ref:"DEMO-1",pos:"테스트 POS",connection:"csv",modes:["퀵배송","직접수령"]}};
+const draft=(extra={})=>E.create({id:"DEMO-1",store,sku:"DEMO-E",qty:2,mode:"퀵배송",shipping:12000,feeBps:200,...extra},now);
+const step=(o,event,s=store)=>E.transition(o,event,{store:s,now});
+let order=draft();a.equal(order.total,100000);a.equal(order.fee,2000);a.equal(order.net,98000);
+function balance(o){const l=E.ledger(o);a.equal(l.balanced,true);a.equal(l.buyerPaid,l.held+l.settlementPool+l.paidOut+l.fee+l.refunded);return l}
+a.throws(()=>draft({store:{...store,demo:false}}));a.throws(()=>draft({store:{...store,settings:{...store.settings,owner:false}}}));a.throws(()=>draft({qty:11}));a.throws(()=>draft({shipping:-1}));a.throws(()=>draft({feeBps:1001}));a.throws(()=>draft({mode:"직접수령",shipping:1000}));a.throws(()=>draft({mode:"택배"}));a.throws(()=>E.create({id:"DEMO-1",store,sku:"DEMO-E",qty:1,mode:"퀵배송",shipping:0,feeBps:0},now+86400001));
+a.throws(()=>step(order,"dispatch"));a.throws(()=>step(order,"request_payout"));a.throws(()=>step(order,"payment_success",{...store,settings:null}));
+order=step(order,"payment_fail");a.equal(balance(order).buyerPaid,0);a.throws(()=>step(order,"dispatch"));
+order=step(order,"payment_success");a.equal(balance(order).held,100000);a.throws(()=>step(order,"payment_success"));a.throws(()=>step(order,"request_payout"));a.throws(()=>step(order,"dispatch",{...store,stock:[]}));
+order=step(order,"dispatch");order=step(order,"receive");a.throws(()=>step(order,"request_payout"));
+order=step(order,"confirm");let l=balance(order);a.equal(l.held,0);a.equal(l.expectedPayout,98000);a.equal(l.paidOut,0);
+order=step(order,"request_payout");a.equal(balance(order).paidOut,0);a.throws(()=>step(order,"request_payout"));order=step(order,"payout_fail");a.equal(balance(order).paidOut,0);
+order=step(order,"request_payout");order=step(order,"payout_success");l=balance(order);a.equal(l.paidOut,98000);a.equal(l.fee,2000);a.equal(order.payoutAttempts,2);a.equal(order.paymentAttempts,2);a.throws(()=>step(order,"payout_success"));a.equal(E.terminal(order.status),true);
+let o=step(draft(),"cancel");a.equal(balance(o).buyerPaid,0);a.equal(E.terminal(o.status),true);
+o=step(draft(),"payment_success");o=step(o,"refund");a.equal(balance(o).refunded,100000);a.equal(balance(o).paidOut,0);
+o=step(draft(),"payment_success");o=step(o,"dispatch");o=step(o,"dispute");a.throws(()=>step(o,"request_payout"));a.equal(balance(o).held,100000);o=step(o,"refund");a.equal(balance(o).refunded,100000);
+o=step(draft(),"payment_success");o=step(o,"dispatch");o=step(o,"dispute");o=step(o,"resolve_confirm");a.equal(balance(o).expectedPayout,98000);
+let changed={...store,stock:store.stock.map(p=>({...p,sale_price_vat_included:p.sale_price_vat_included+1}))};a.throws(()=>step(draft(),"payment_success",changed));a.throws(()=>E.transition(draft(),"payment_success",{store,now:now+86400001}));
+a.equal(P.search([store],{qty:2,mode:"퀵배송",now})[0].storeId,"1");
+console.log("PASS: 승인·재고·가격·운임·수수료 검증, 결제 전 출고/지급 차단, 실패·환불·분쟁·재요청·입금 대사, 중복 전이 차단");

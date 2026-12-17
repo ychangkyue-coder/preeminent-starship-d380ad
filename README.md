@@ -29,3 +29,9 @@
 
 ## 성남권 실증 운영센터
 `pilot.html`: 후보 CSV 불러오기, POS/승인/공급 방식 초안, 가명 테스트 재고 CSV 검증, 구매자 품목/수량/배송방식 필터 및 공급방식 선택. 실제 후보는 구매 미리보기에서 차단. 실제 정보·서비스는 미연동. 절차와 후속 서버 설계: [docs/seongnam-pilot.md](docs/seongnam-pilot.md). 테스트: `node tests/pilot-smoke.cjs`.
+
+## 에스크로·정산 모의 거래 (2026-12-17)
+`pilot.html`에서 **가명 실증점 바로 시작** → 품목/수량/배송 선택 → 모의 거래 준비를 선택합니다. 결제 확인, 출고, 수령, 구매확정, 지급 요청, 입금 확인을 단계별 검증합니다. 결제 실패·지급 실패 재시도·분쟁·환불·취소도 시험할 수 있습니다. 금액은 예시이며 실제 결제·송금·정산·재고 차감·운송은 없습니다. 결과는 가상 거래 JSON으로 다운로드할 수 있습니다.
+- 운영 및 서버 전환 계획: [docs/escrow-pilot.md](docs/escrow-pilot.md)
+- 검증: `for f in tests/smoke.cjs tests/quote-workspace-smoke.cjs tests/pilot-smoke.cjs tests/escrow-smoke.cjs tests/escrow-ui-smoke.cjs; do node "$f" || exit 1; done` (파일명은 tests 디렉터리 참조)
+- 브라우저 검증 환경에서 Playwright와 Chromium을 설치하고 `node tests/escrow-browser.cjs` 실행. 선택적으로 `CHROMIUM_PATH`, `QA_OUTPUT` 지정. 현재 로직/DOM 이벤트 테스트는 통과, 실제 브라우저 실행은 별도 환경에서 수행해야 함.

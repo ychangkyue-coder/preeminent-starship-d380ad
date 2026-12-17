@@ -27,7 +27,7 @@ const Pilot=(()=>{
  const fresh=(p,now=Date.now())=>now-Date.parse(p.updated_at)<=86400000&&Date.parse(p.updated_at)<=now+300000;
  const eligible=s=>Boolean(s.demo===true&&s.settings?.owner&&s.settings?.scope&&s.settings?.ref&&s.settings?.pos&&s.settings?.connection==="csv"&&s.settings?.modes?.length&&s.settings.modes.every(m=>modes.includes(m)));
  function search(stores,{query="",mode="",qty=1,now=Date.now()}={}){if(!Number.isSafeInteger(qty)||qty<1||qty>999999)return [];const q=query.trim().toLowerCase();
- return stores.filter(s=>eligible(s)&&(!mode||s.settings.modes.includes(mode))).flatMap(s=>(s.stock||[]).filter(p=>fresh(p,now)&&p.available_qty>=qty&&[p.sku,p.barcode,p.name,p.spec].join(" ").toLowerCase().includes(q)).map(p=>({store:s.name,product:p,modes:s.settings.modes,note:s.settings.note,total:p.sale_price_vat_included*qty}))).sort((a,b)=>a.total-b.total)}
+ return stores.filter(s=>eligible(s)&&(!mode||s.settings.modes.includes(mode))).flatMap(s=>(s.stock||[]).filter(p=>fresh(p,now)&&p.available_qty>=qty&&[p.sku,p.barcode,p.name,p.spec].join(" ").toLowerCase().includes(q)).map(p=>({store:s.name,storeId:s.id,qty,product:p,modes:s.settings.modes,note:s.settings.note,total:p.sale_price_vat_included*qty}))).sort((a,b)=>a.total-b.total)}
  function example(now=Date.now()){const t=new Date(now).toISOString();return stockHeader+"\nDEMO-A,,앙카볼트,M8,개,50,1100,"+t+"\nDEMO-E,,전선,2.5SQ,롤,10,44000,"+t+"\nDEMO-P,,볼밸브,15A,개,20,7700,"+t+"\n"}
  return {districts,categories,modes,candHeader,stockHeader,candidates,stock,fresh,eligible,search,example};
 })();
