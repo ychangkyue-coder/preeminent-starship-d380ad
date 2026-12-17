@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>성남 실증 운영센터 | K-만물상</title><link rel="stylesheet" href="styles.css">
+<script src="pilot-core.js" defer></script><script src="escrow-core.js" defer></script><script src="pilot.js" defer></script><script src="escrow-ui.js" defer></script></head>
+<body><a class="skip" href="#main">본문 바로가기</a>
+<header class="site-header"><div class="shell header-inner"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">K</span><span>K-만물상<span class="brand-sub">전국 산업자재 네트워크</span></span></a><nav aria-label="주요 메뉴"><a href="index.html">홈</a><a href="partner.html">입점주</a><a href="quote-workspace.html">견적 비교</a><a href="#escrow">결제·정산 실증</a></nav><a class="header-cta" href="#buyer">구매자 미리보기</a></div></header>
+<main id="main"><section class="partner-hero"><div class="shell"><p class="eyebrow">경기 성남 · 1차 실증</p><h1>성남 실증 운영센터</h1><p>철물·공구, 전기자재, 배관자재 판매점의 정보 등록, 동의, 재고 검증, 공급 방식 선택을 테스트합니다.</p></div></section>
+<div class="shell section">
+<p class="catalog-notice"><strong>가명 데이터 전용 시제품.</strong> 등록·동의는 초안 기록이며 법적 동의나 실제 승인으로 처리되지 않습니다. 데이터는 현재 브라우저 메모리에만 남으며 서버·POS 연결, 주문, 배송사 호출은 발생하지 않습니다. 실제 재고 파일·인증정보·개인정보 대신 가명과 테스트 데이터만 사용하세요. 실제 결제와 납품대금 지급은 발생하지 않습니다.</p>
+<section class="pilot-layout">
+<div class="panel"><h2>1. 성남권 후보 등록</h2><p>공개 업체 후보 파일을 불러오거나 내부 관리명을 추가합니다. 후보는 구매자 목록에 자동 노출되지 않습니다.</p>
+<label class="pilot-field">후보 명단 CSV (선택)<input type="file" id="candidate-file" accept=".csv,text/csv"></label>
+<form id="candidate-form"><label>매장명 또는 가명<input id="store-name" maxlength="100" required></label><div class="field-grid"><label>지역<select id="district"><option>중원구</option><option>수정구</option><option>분당구</option></select></label><label>주요 업종<select id="category"><option>철물·공구</option><option>전기자재</option><option>배관자재</option><option>산업안전</option></select></label></div><button class="primary">후보 추가</button></form>
+<div class="pilot-actions"><button class="primary" id="quick-demo" type="button">가명 실증점 바로 시작</button><button class="secondary" id="sample-candidate" type="button">가명 예시점 직접 설정</button></div>
+<p id="candidate-msg" role="status" class="hint status"></p><div id="candidate-list" class="pilot-list"></div></div>
+<div class="panel"><h2>2. 업체별 동의·POS·출고 초안</h2><label>관리할 후보<select id="store-select"><option value="">후보 먼저 등록</option></select></label>
+<div id="settings-area" hidden><form id="settings-form">
+<label>POS/ERP 제품명·버전<input id="pos-name" maxlength="100" placeholder="예: 테스트 POS"></label><label>연동 방식<select id="connection"><option value="pending">아직 미확인</option><option value="csv">파일(CSV) 테스트</option><option value="api">API 기술 검증 예정</option></select></label>
+<fieldset><legend>사업주 동의 확인 초안</legend><label class="check"><input type="checkbox" id="owner-ok">사업주 또는 권한을 받은 매장 책임자의 동의 기록을 확인한 것으로 모의 설정</label><label class="pilot-field">동의 기록 내부번호 (가명 테스트만)<input id="consent-ref" maxlength="80" placeholder="예: DEMO-001"></label><label class="check"><input type="checkbox" id="scope-ok">상품코드·규격·판매 가능 재고·공개 판매가·갱신시각만 공유</label><p class="hint">매입 원가, 고객명부, 계정 비밀번호/API 키, 실제 동의서 원본은 등록하지 않습니다.</p></fieldset>
+<fieldset><legend>판매점 직접 출고 가능 방식</legend><div class="checks" id="mode-box"><label class="check"><input type="checkbox" value="퀵배송">퀵배송</label><label class="check"><input type="checkbox" value="화물">화물</label><label class="check"><input type="checkbox" value="택배">택배</label><label class="check"><input type="checkbox" value="직접수령">매장 직접 수령</label><label class="check"><input type="checkbox" value="직접배송">판매점 직접 배송</label></div><label class="pilot-field">공급 조건·가능 권역<input id="delivery-note" maxlength="200" placeholder="예: 성남시 한정, 운임·시간 별도 확인"></label></fieldset>
+<button class="primary">초안 저장</button><button class="secondary" id="revoke" type="button">동의 철회 모의 처리 · 재고 숨기기</button><p class="hint status" id="settings-msg" role="status"></p></form></div></div></section>
+<section class="panel pilot-block"><h2>3. POS 파일 검증</h2><p>동의·공유 범위·출고 방식 설정 후 가명 예시점의 CSV를 시험합니다. 실제 API 연동이나 운영 서버 저장은 아닙니다.</p><p class="hint">단가는 부가세 포함 공개 판매가(원/판매단위), 재고는 이미 판매 예약·안전재고를 제외한 판매 가능 수량입니다. 24시간이 지난 정보는 구매자 미리보기에서 제외합니다.</p><div class="pilot-actions"><button class="secondary" id="sample-stock" type="button">테스트 재고 CSV 다운로드</button></div><label class="pilot-field">재고 CSV 불러오기<input type="file" id="stock-file" accept=".csv,text/csv" disabled></label><button type="button" id="load-example" class="primary" disabled>예시 재고로 검증</button><p id="stock-msg" class="hint status" role="status"></p><div id="stock-summary" class="pilot-list"></div></section>
+<section class="panel pilot-block" id="buyer"><h2>4. 구매자 미리보기 (예시)</h2><p>가명 테스트 판매점의 가격·재고·가능한 배송 방식을 비교합니다. 상품을 선택해 모의 결제·정산까지 체험할 수 있습니다.</p><div class="field-grid pilot-field"><label>상품명·규격·코드<input id="product-search" placeholder="예: 앙카, 전선, 밸브"></label><label>희망 공급 방식<select id="buyer-mode"><option value="">전체 방식</option><option>퀵배송</option><option>화물</option><option>택배</option><option>직접수령</option><option>직접배송</option></select></label></div><label class="pilot-field">희망 수량<input id="buyer-qty" type="number" min="1" max="999999" step="1" value="1"></label><div id="buyer-results" class="pilot-list" aria-live="polite"></div></section>
+<section class="panel pilot-block" id="escrow">
+  <div class="card-title"><div><h2>5. 에스크로 결제·정산 실증</h2><p>실제 결제 없이 공급사 대금 보호 및 지급 흐름을 검증합니다.</p></div><span class="status-tag">모의 거래 전용</span></div>
+  <p class="catalog-notice">가명 견적만 사용합니다. PG·은행·배송사와 연결하지 않으며 계좌번호, 카드번호, 인증정보를 입력하지 않습니다. 아래 금액과 수수료는 가정입니다.</p>
+  <div class="escrow-empty" id="escrow-empty"><strong>상품과 수량을 먼저 선택하세요.</strong><p>위의 구매자 미리보기에서 공급 방식을 고르고 ‘모의 거래 준비’를 누르세요.</p><a class="secondary" href="#buyer">예시 상품 보기</a></div>
+  <form id="escrow-create-form" hidden>
+    <p id="escrow-selection" class="section-label"></p>
+    <div class="field-grid"><label>가상 배송비 (원)<input id="escrow-shipping" type="number" value="0" min="0" max="1000000" step="1" required></label>
+    <label>가상 결제 수수료 (%)<input id="escrow-fee" type="number" value="2" min="0" max="10" step="0.01" required></label></div>
+    <p class="hint">예시 운임은 공급사가 받는 금액으로 가정하며 플랫폼 중개수수료·추가세금은 0원으로 가정합니다. 실제 수수료 및 정산일 미확정입니다.</p>
+    <button class="primary" type="submit">모의 주문 확정</button>
+  </form>
+  <div id="escrow-order" hidden>
+    <div class="escrow-head"><div><p id="escrow-order-id" class="hint"></p><h3 id="escrow-order-title"></h3><p id="escrow-order-detail"></p></div><span id="escrow-status" class="escrow-status" role="status"></span></div>
+    <ol class="escrow-timeline" id="escrow-timeline" aria-label="모의 거래 진행상태"></ol>
+    <div class="escrow-grid" id="escrow-ledger"></div>
+    <p class="hint">정산 가능 금액은 실제 공급사 계좌 입금과 다릅니다. 지급 요청 이후 별도의 입금 확인이 필요합니다.</p>
+    <div class="pilot-actions" id="escrow-actions"></div>
+    <details class="escrow-events"><summary>모의 검증 기록 보기</summary><ol id="escrow-events"></ol></details>
+    <div class="pilot-actions"><button type="button" class="secondary" id="escrow-export">모의 검증 결과 JSON 저장</button><button type="button" class="secondary" id="escrow-reset" disabled>완료 후 새 거래 시작</button></div>
+  </div>
+  <p class="hint status" id="escrow-msg" role="status"></p>
+</section>
+</div></main><footer class="site-footer"><div class="shell"><strong>K-만물상</strong><p>승인·재고·출고·결제·정산 모의 실증 / 실제 거래 및 연결 없음</p></div></footer></body></html>

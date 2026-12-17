@@ -1,0 +1,50 @@
+"use strict";
+// Optional browser QA using Playwright + Chromium installed by test environment.
+const {chromium}=require("playwright"),assert=require("node:assert/strict"),path=require("node:path"),{pathToFileURL}=require("node:url");
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:["--no-sandbox"]});
+ try {
+  const page=await browser.newPage({viewport:{width:1280,height:900},acceptDownloads:true});
+  const errors=[],external=[];page.on("pageerror",e=>errors.push(e.message));
+  page.on("request",r=>{if(/^https?:/.test(r.url()))external.push(r.url())});
+  const url=pathToFileURL(path.resolve(__dirname,"../pilot.html")).href;
+  await page.goto(url);await page.locator("#quick-demo").click();
+  assert.equal(await page.locator("#buyer-results article").count(),3);
+  await page.locator("#product-search").fill("전선");await page.locator("#buyer-qty").fill("2");
+  const offer=page.locator("#buyer-results article");assert.equal(await offer.count(),1);
+  await offer.locator("select").selectOption("퀵배송");await offer.getByRole("button",{name:"모의 거래 준비"}).click();
+  await page.locator("#escrow-shipping").fill("12000");await page.locator("#escrow-fee").fill("2");
+  await page.getByRole("button",{name:"모의 주문 확정",exact:true}).click();
+  assert.match(await page.locator("#escrow-order-title").innerText(),/전선/);
+  const next=async(name,status)=>{await page.getByRole("button",{name,exact:true}).click();assert.equal(await page.locator("#escrow-status").innerText(),status)};
+  await next("결제 실패 시험","모의 결제 실패");
+  await next("모의 결제 재시도","모의 결제 확인");
+  await next("모의 출고 확인","모의 출고");
+  await next("모의 고객 수령","모의 수령");
+  await next("모의 구매확정","모의 구매확정");
+  await next("공급사 지급 요청","모의 지급 요청");
+  await next("지급 실패 시험","모의 지급 실패");
+  assert.equal(await page.locator(".escrow-amount.final strong").innerText(),"0원");
+  await next("모의 지급 재요청","모의 지급 요청");
+  await next("모의 계좌 입금 확인","모의 입금 확인");
+  assert.equal(await page.locator(".escrow-amount.final strong").innerText(),"98,000원");
+  let [download]=await Promise.all([page.waitForEvent("download"),page.locator("#escrow-export").click()]);
+  assert.match(download.suggestedFilename(),/DEMO-1/);
+  if(process.env.QA_OUTPUT)await page.locator("#escrow").screenshot({path:path.join(process.env.QA_OUTPUT,"settlement-desktop.png")});
+  await page.locator("#escrow-reset").click();
+  await page.setViewportSize({width:390,height:844});
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  if(process.env.QA_OUTPUT)await page.screenshot({path:path.join(process.env.QA_OUTPUT,"pilot-mobile.png"),fullPage:true});
+  await page.locator("#buyer-results article select").selectOption("직접수령");
+  await page.locator("#buyer-results article").getByRole("button",{name:"모의 거래 준비"}).click();
+  assert.equal(await page.locator("#escrow-shipping").isDisabled(),true);
+  await page.getByRole("button",{name:"모의 주문 확정",exact:true}).click();
+  await next("모의 결제 확인","모의 결제 확인");
+  await next("출고 전 전액 환불","모의 전액 환불");
+  assert.equal(await page.locator(".escrow-amount.final strong").innerText(),"0원");
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  if(process.env.QA_OUTPUT)await page.locator("#escrow").screenshot({path:path.join(process.env.QA_OUTPUT,"refund-mobile.png")});
+  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
+  console.log("PASS: desktop/mobile UI, offline demo POS, order, payment/payout failure recovery, 98,000원 settlement, download, pickup, refund, no network or JS errors");
+ } finally {await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
