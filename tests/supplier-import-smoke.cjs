@@ -1,0 +1,14 @@
+const assert=require("node:assert/strict"),U=require("../supplier-start.js");
+const header="품목코드,바코드,품목명,규격,단위,가용재고,판매가(부가세포함)";
+let data=U.parse("\uFEFF"+header+'\r\n00001,0012345,"볼밸브, 황동",15A,개,10,"7,700"\r\n');
+let imported=U.convert(data,U.guess(data.headers));
+assert.deepEqual(imported,[{sku:"00001",barcode:"0012345",name:"볼밸브, 황동",spec:"15A",unit:"개",qty:10,price:7700}]);
+assert.throws(()=>U.parse(header+",매입원가\na,b,c,d,e,1,2,3"),/원가/);
+assert.throws(()=>U.convert(U.parse(header+"\na,,볼밸브,15A,개,2,7700\na,,밸브,15A,개,2,7000"),U.guess(data.headers)),/중복/);
+assert.throws(()=>U.convert(U.parse(header+"\na,,볼밸브,15A,개,-2,7700"),U.guess(data.headers)),/정수/);
+assert.throws(()=>U.convert(data,{...U.guess(data.headers),price:5}),/연결/);
+assert.throws(()=>U.parse(header+'\n"abc'),/따옴표/);
+assert.throws(()=>U.row({sku:"",name:"x",spec:"x",unit:"x",qty:1,price:10}),/상품코드/);
+assert.equal(U.row({sku:"x",name:"<img src=x onerror=alert(1)>",spec:"x",unit:"x",qty:0,price:10}).name,"<img src=x onerror=alert(1)>");
+assert.equal(U.merge(imported,[{...imported[0],qty:2}])[0].qty,2);
+console.log("PASS: Korean headers, leading zero, quoted comma, numeric validation, confidential column guard, duplicate, required mapping");

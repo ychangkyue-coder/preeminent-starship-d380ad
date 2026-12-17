@@ -1,0 +1,15 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+(async()=>{
+ const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox']});
+ const p=await browser.newPage({viewport:{width:390,height:844},acceptDownloads:true});
+ const errors=[],remote=[];p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(/^https?:/.test(r.url()))remote.push(r.url())});
+ await p.goto('file://'+path.resolve(__dirname,'../supplier-start.html'));
+ const form=p.locator('#shop-form');
+ await form.locator('[name=store]').fill('가명 테스트점');await form.locator('[name=district]').selectOption('성남 중원구');await form.locator('[name=category]').selectOption('철물·공구');await form.locator('[name=pos]').selectOption('POS/ERP 사용');await form.locator('[name=ship][value=퀵배송]').check();await form.locator('[name=willingness]').selectOption('협약 후 검토 가능');await form.locator('[name=ack]').check();await form.getByRole('button',{name:'다음: 상품 준비'}).click();
+ await p.locator('#csv-file').setInputFiles({name:'sample.csv',mimeType:'text/csv',buffer:Buffer.from('품목코드,바코드,품목명,규격,단위,가용재고,판매가(부가세포함)\nT-01,00123,앙카볼트,M8,개,20,1200')});await p.locator('#load-csv').click();await p.locator('#mapping').waitFor();await p.locator('#apply-csv').click();assert.match(await p.locator('#map-status').innerText(),/확인/);await p.locator('#map-confirm').check();await p.locator('#apply-csv').click();assert.match(await p.locator('#stock-count').innerText(),/1개/);
+ await p.getByRole('button',{name:'T-01 수정'}).click();await p.locator('#manual-form [name=qty]').fill('18');await p.locator('#manual-save').click();assert.match(await p.locator('#stock-body').innerText(),/18/);
+ const m=p.locator('#manual-form');for(const [k,v] of Object.entries({sku:'T-02',name:'예시 전선',spec:'2.5SQ',unit:'롤',qty:'4',price:'50000'}))await m.locator('[name='+k+']').fill(v);await p.locator('#manual-save').click();assert.match(await p.locator('#stock-count').innerText(),/2개/);
+ await p.locator('#next-3').click();assert.equal(await p.locator('#download').isDisabled(),true);await p.locator('#final-check').check();const dlPromise=p.waitForEvent('download');await p.locator('#download').click();const dl=await dlPromise;const output=JSON.parse(fs.readFileSync(await dl.path(),'utf8'));assert.equal(output.status,'draft_not_submitted');assert.equal(output.products.length,2);assert.equal(output.products[0].barcode,'00123');assert.equal(output.products[0].available_qty,18);assert.equal(output.shop.shipping[0],'퀵배송');assert.equal(remote.length,0);assert.deepEqual(errors,[]);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+ if(process.env.QA_OUTPUT)await p.screenshot({path:process.env.QA_OUTPUT,fullPage:true});console.log('PASS: mobile registration, import, confirmation, edit, manual add, private download, no external requests');
+ await browser.close();
+})().catch(e=>{console.error(e);process.exit(1)});
