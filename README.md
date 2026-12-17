@@ -23,3 +23,6 @@
 
 ## 검증
 `node --check app.js`, `node --check partner.js`, `node tests/smoke.cjs`로 문법과 기능 로직을 점검한다. 실제 브라우저 렌더링 및 실기기 테스트는 별도로 진행한다.
+
+## 고객·입점주 업무센터 실증
+`quote-workspace.html`에서 예시 견적 비교 및 판매점 회신 초안을 같은 화면에서 시험한다. 실제 요청/통신/저장/결제는 아님. Stitch 설계 기준과 개발 절차는 [docs/stitch-github-workflow.md](docs/stitch-github-workflow.md)에 정리한다.
