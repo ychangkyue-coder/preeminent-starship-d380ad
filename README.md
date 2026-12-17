@@ -38,3 +38,6 @@
 
 ## 공급사 간편 실증 참여 준비 v0.2
 `supplier-start.html`: 매장 정보, 배송방식, 공유 의향, POS CSV 열 매핑 및 수기 입력, 검증된 준비용 JSON 다운로드. **실제 신청 접수, 계약, 실시간 POS 연동, 상품 공개는 미구현**. 파일은 외부로 전송되지 않으며 원가·개인정보·POS 인증정보를 받지 않는다. 기존 사전조사표를 유지한다. 실행·후속 운영: [docs/supplier-onboarding.md](docs/supplier-onboarding.md).
+
+## 공급사 회원가입·입점 신청 v0.3
+`account.html`은 초대 기반 모바일 가입/로그인/입점 진행 상태 화면, `pilot-admin.html`은 승인·중지/초대 발급 관리자 화면입니다. `api/pilot.mjs`는 Vercel Node.js 함수이며 Neon DB, 서버 환경변수, 개인정보 처리 안내 및 운영자 초기 설정 전에는 실제 회원 접수를 열지 않습니다. v0.2의 상품 준비 화면은 별도 로컬 시제품입니다. 운영 전 설정·제약: [docs/member-registration.md](docs/member-registration.md).
