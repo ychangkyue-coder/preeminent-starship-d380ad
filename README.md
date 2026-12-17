@@ -26,3 +26,6 @@
 
 ## 고객·입점주 업무센터 실증
 `quote-workspace.html`에서 예시 견적 비교 및 판매점 회신 초안을 같은 화면에서 시험한다. 실제 요청/통신/저장/결제는 아님. Stitch 설계 기준과 개발 절차는 [docs/stitch-github-workflow.md](docs/stitch-github-workflow.md)에 정리한다.
+
+## 성남권 실증 운영센터
+`pilot.html`: 후보 CSV 불러오기, POS/승인/공급 방식 초안, 가명 테스트 재고 CSV 검증, 구매자 품목/수량/배송방식 필터 및 공급방식 선택. 실제 후보는 구매 미리보기에서 차단. 실제 정보·서비스는 미연동. 절차와 후속 서버 설계: [docs/seongnam-pilot.md](docs/seongnam-pilot.md). 테스트: `node tests/pilot-smoke.cjs`.
